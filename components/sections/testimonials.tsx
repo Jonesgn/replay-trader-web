@@ -22,7 +22,7 @@ export function Testimonials() {
     <section id="quotes">
       <h2 className="sr-only">What traders say</h2>
       <div className="quotes">
-        {testimonials.map(({ quote, name, role, sample }, i) => (
+        {testimonials.map(({ quote, name, role }, i) => (
           <figure key={name} data-reveal="">
             {i === 0 && <CandlesBackdrop />}
             <blockquote>“{highlight(quote)}”</blockquote>
@@ -31,10 +31,7 @@ export function Testimonials() {
                 {ICONS[i % ICONS.length]}
               </svg>
               <div>
-                <b>
-                  {name}
-                  {sample && <span className="sample-tag">Sample quote</span>}
-                </b>
+                <b>{name}</b>
                 <span>{role}</span>
               </div>
             </figcaption>

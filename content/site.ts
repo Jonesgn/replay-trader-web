@@ -18,27 +18,25 @@ export const navigation = [
 ];
 
 export interface Testimonial {
-  /** Words between ** get the brand gradient. Keep it under about 90 characters. */
+  /** Words between ** get the brand gradient. Keep it under about 150 characters. */
   quote: string;
   name: string;
   role: string;
-  /** Marks an invented quote on the page. Remove it only together with a real, authorised one. */
-  sample: boolean;
 }
 
 /** The first card is the wide one. An empty list hides the section. */
 export const testimonials: Testimonial[] = [
   {
-    quote: "I kept **my own indicators** and my broker’s prices. It felt like trading live, only **faster**.",
-    name: "Rafael Moura",
-    role: "Forex day trader, Brazil",
-    sample: true,
+    quote:
+      "I started identifying **patterns I had never noticed before**. The data made my trading decisions clearer and more consistent.",
+    name: "Lucas Ferreira",
+    role: "Forex trader, Brazil",
   },
   {
-    quote: "The report showed me **Fridays were costing me money**. I stopped trading them.",
-    name: "Clara Wendt",
-    role: "Gold and indices, Germany",
-    sample: true,
+    quote:
+      "I discovered **which strategies were actually working** and where I was losing opportunities. It completely changed how I analyze my performance.",
+    name: "Anna Weber",
+    role: "Gold and indices trader, Germany",
   },
 ];
 

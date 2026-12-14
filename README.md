@@ -70,8 +70,6 @@ so the sample trades can be picked in advance and the first render matches.
 ## Before a real launch
 
 - `downloadUrl` and `price` in [content/site.ts](content/site.ts) are empty.
-- The testimonials are invented and the page marks them as "Sample quote". Replace them with real, authorised
-  quotes before removing the tag.
 - The report, trades and prices on the page are sample data, not trading results.
 
 MetaTrader 5 is a trademark of MetaQuotes Ltd. This project is not affiliated with MetaQuotes.
