@@ -1,0 +1,105 @@
+@property --a {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+.glow {
+  position: relative;
+  isolation: isolate;
+  --cx: calc(100% - 22px);
+  --cy: 50%;
+  --arc:
+    transparent 0deg, var(--ice) 34deg, var(--buy) 78deg, var(--up) 118deg, var(--sun) 152deg,
+    var(--dn) 186deg, transparent 232deg;
+  --from: -34deg;
+}
+.glow::before,
+.glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  --light: conic-gradient(from calc(var(--from) + var(--a)) at var(--cx) var(--cy), var(--arc));
+}
+.glow::before {
+  z-index: -1;
+  background: var(--light);
+  filter: blur(9px);
+  opacity: 0.55;
+  transition: opacity 0.3s;
+}
+.glow::after {
+  padding: 1.5px;
+  background: var(--light);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+@keyframes orbit {
+  to {
+    --a: 360deg;
+  }
+}
+.halo {
+  margin-top: clamp(40px, 5vw, 72px);
+  border-radius: 8px;
+  --cx: calc(100% - 150px);
+  --cy: 150px;
+  --from: -78deg;
+  --arc:
+    transparent 0deg, var(--ice) 62deg, var(--buy) 104deg, var(--up) 142deg, var(--sun) 172deg,
+    var(--dn) 198deg, transparent 244deg;
+}
+.halo::after {
+  padding: 1px;
+}
+.halo::before {
+  filter: blur(34px);
+  opacity: 0.34;
+}
+.glow-ring {
+  display: inline-block;
+  border-radius: 28px;
+  --cx: 50%;
+  --cy: 50%;
+  --from: -90deg;
+  --arc:
+    var(--ice) 0deg, var(--ice) 30deg, var(--buy) 78deg, var(--up) 118deg, var(--sun) 152deg,
+    var(--dn) 186deg, var(--ice) 226deg, var(--ice) 360deg;
+}
+.glow-ring::before {
+  inset: -3px;
+  filter: blur(15px);
+  opacity: 0.62;
+}
+.glow-ring::after {
+  display: none;
+}
+.glow-ring:hover::before {
+  opacity: 0.85;
+}
+.glow-ring .btn {
+  height: 56px;
+  padding: 0 30px;
+  border-radius: 28px;
+  font-size: 17px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .glow-ring:hover {
+    animation: orbit 2.4s linear infinite;
+  }
+}
+@media (max-width: 640px) {
+  .halo {
+    --cx: calc(100% - 90px);
+    --cy: 110px;
+  }
+  .halo::before {
+    filter: blur(22px);
+  }
+}

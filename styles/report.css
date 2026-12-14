@@ -1,0 +1,120 @@
+.report {
+  padding: clamp(18px, 2.6vw, 32px);
+}
+.report-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 26px;
+  font-size: 15px;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 26px 20px;
+  margin-bottom: 30px;
+}
+.metrics dt {
+  font-size: 14px;
+  color: var(--mut);
+  margin-bottom: 3px;
+}
+.metrics dd {
+  font-size: clamp(20px, 2.1vw, 27px);
+  font-weight: 540;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+.metrics small {
+  display: block;
+  font-size: 14px;
+  color: var(--mut);
+  line-height: 1.4;
+  margin-top: 3px;
+}
+.equity {
+  position: relative;
+  height: 364px;
+  border-block: 1px solid var(--line);
+}
+.equity svg {
+  width: 100%;
+  height: 262px;
+  display: block;
+  overflow: visible;
+}
+.equity .drawdown {
+  height: 84px;
+  margin-top: 17px;
+  border-top: 1px solid var(--line);
+}
+.equity .drawdown-label {
+  position: absolute;
+  left: 0;
+  bottom: 6px;
+  font-size: 13px;
+  color: var(--mut);
+}
+.curve-glow {
+  filter: blur(6px);
+  opacity: 0.5;
+}
+.equity .reading {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  font-size: 14px;
+  color: var(--soft);
+}
+.equity .cursor {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--line2);
+  display: none;
+}
+.table-scroll {
+  overflow-x: auto;
+  margin-top: 22px;
+}
+.monthly {
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 3px;
+  width: 100%;
+  min-width: 760px;
+  font-size: 13px;
+  text-align: center;
+}
+.monthly th {
+  font-weight: 450;
+  color: var(--mut);
+  padding: 4px 0;
+}
+.monthly td {
+  height: 36px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.035);
+}
+@media (max-width: 940px) {
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .equity {
+    height: 282px;
+  }
+  .equity svg {
+    height: 196px;
+  }
+  .equity .drawdown {
+    height: 68px;
+  }
+  .curve-glow {
+    opacity: 0.34;
+  }
+}

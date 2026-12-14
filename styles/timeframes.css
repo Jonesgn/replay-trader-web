@@ -1,0 +1,53 @@
+.timeframes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.timeframes figure + figure {
+  border-left: 1px solid var(--line);
+}
+.timeframes figcaption {
+  padding: 14px 18px 0;
+  font-size: 14px;
+  color: var(--mut);
+}
+.timeframes b {
+  color: var(--ink);
+  font-weight: 550;
+  margin-right: 6px;
+}
+.timeframes div {
+  height: 300px;
+}
+.facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: 24px 48px;
+  padding-top: 34px;
+  align-items: start;
+}
+.facts strong {
+  display: block;
+  font-size: clamp(36px, 4.6vw, 58px);
+  font-weight: 540;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+.facts p {
+  font-size: 15px;
+}
+@media (max-width: 640px) {
+  .timeframes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .timeframes figure + figure {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .timeframes div {
+    height: 210px;
+  }
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,312 @@
+.analysis {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 20px clamp(28px, 5vw, 72px);
+}
+.questions {
+  display: grid;
+}
+.questions button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  padding: 12px 0;
+  text-align: left;
+  border-top: 1px solid var(--line);
+  color: var(--mut);
+  font-size: clamp(17px, 1.55vw, 20px);
+  font-weight: 520;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  transition: color 0.15s;
+}
+.questions button:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.questions button::after {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-right: 4px;
+  border: solid;
+  border-width: 1.5px 1.5px 0 0;
+  border-image: linear-gradient(135deg, var(--grad)) 1;
+  transform: rotate(45deg);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.questions button:hover,
+.questions [aria-pressed="true"] {
+  color: var(--ink);
+}
+.questions [aria-pressed="true"]::after {
+  opacity: 1;
+}
+.analysis-panel {
+  padding: clamp(18px, 2.2vw, 28px);
+  display: flex;
+  flex-direction: column;
+  min-height: 500px;
+}
+.analysis-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 24px;
+  font-size: 15px;
+  margin-bottom: 24px;
+}
+.analysis-head b {
+  font-weight: 540;
+}
+.analysis-head span {
+  color: var(--soft);
+  font-size: 14px;
+  line-height: 24px;
+}
+.columns {
+  position: relative;
+  flex: 1;
+  min-height: 270px;
+  margin: 8px 0 28px 56px;
+}
+.columns > i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.06);
+  font-style: normal;
+}
+.columns > i.zero {
+  background: rgba(255, 255, 255, 0.26);
+}
+.columns > i span {
+  position: absolute;
+  right: calc(100% + 12px);
+  top: -10px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--mut);
+  white-space: nowrap;
+}
+.columns button {
+  position: absolute;
+  top: 0;
+  bottom: -28px;
+  border-radius: 4px;
+  cursor: default;
+}
+.columns button:hover,
+.columns button.on {
+  background: rgba(255, 255, 255, 0.045);
+}
+.columns u {
+  position: absolute;
+  left: 50%;
+  width: min(24px, 62%);
+  transform: translateX(-50%);
+  border-radius: 4px 4px 0 0;
+}
+.columns u.negative {
+  border-radius: 0 0 4px 4px;
+}
+.columns small {
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  transform: translateX(-50%);
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--mut);
+  white-space: nowrap;
+}
+.columns em {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-style: normal;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.breakdown {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.breakdown th,
+.breakdown td {
+  padding: 0 18px 0 0;
+  height: var(--rh, 56px);
+  border-top: 1px solid var(--line);
+  text-align: right;
+  font-weight: 400;
+  white-space: nowrap;
+}
+.breakdown thead th {
+  height: 36px;
+  border: 0;
+  font-size: 14px;
+  color: var(--mut);
+}
+.breakdown th:first-child {
+  text-align: left;
+}
+.breakdown tr > :last-child {
+  padding-right: 0;
+}
+.breakdown .bar-cell {
+  width: 36%;
+  padding-left: 10px;
+}
+.breakdown .bar-cell div {
+  position: relative;
+  height: 14px;
+}
+.breakdown .bar-cell div::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  bottom: -9px;
+  left: var(--z);
+  width: 1px;
+  background: rgba(255, 255, 255, 0.26);
+}
+.breakdown .bar-cell u {
+  position: absolute;
+  top: 0;
+  height: 14px;
+  border-radius: 0 4px 4px 0;
+}
+.breakdown .bar-cell u.negative {
+  border-radius: 4px 0 0 4px;
+}
+.breakdown.compare th,
+.breakdown.compare td {
+  height: 44px;
+}
+.breakdown.compare thead th {
+  height: 36px;
+  color: var(--ink);
+}
+.breakdown.compare tbody th {
+  color: var(--mut);
+}
+.breakdown.compare td {
+  width: 30%;
+}
+.analysis > .caption {
+  grid-column: 2;
+  margin: 0;
+  font-size: 16px;
+  color: var(--soft);
+  min-height: 52px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .columns u {
+    animation: up 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+    transform-origin: 50% 100%;
+  }
+  .columns u.negative {
+    transform-origin: 50% 0;
+  }
+  .breakdown .bar-cell u {
+    animation: side 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+    transform-origin: 0 50%;
+  }
+  .breakdown .bar-cell u.negative {
+    transform-origin: 100% 50%;
+  }
+}
+@keyframes up {
+  from {
+    transform: translateX(-50%) scaleY(0);
+  }
+}
+@keyframes side {
+  from {
+    transform: scaleX(0);
+  }
+}
+@media (max-width: 940px) {
+  .analysis {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .analysis > .caption {
+    grid-column: 1;
+  }
+  .questions button {
+    min-height: 54px;
+  }
+  .analysis-panel {
+    min-height: 440px;
+  }
+}
+@media (max-width: 640px) {
+  .analysis-panel {
+    min-height: 520px;
+  }
+  .columns {
+    margin-left: 48px;
+  }
+  .columns button:nth-of-type(even) small.alternate {
+    visibility: hidden;
+  }
+  .breakdown thead,
+  .breakdown tbody,
+  .breakdown:not(.compare) {
+    display: block;
+  }
+  .breakdown:not(.compare) tr {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+  }
+  .breakdown:not(.compare) th,
+  .breakdown:not(.compare) td {
+    height: auto;
+    padding: 12px 0 0;
+    border: 0;
+  }
+  .breakdown:not(.compare) tbody tr {
+    border-top: 1px solid var(--line);
+    padding-bottom: 16px;
+  }
+  .breakdown:not(.compare) thead tr {
+    padding-bottom: 8px;
+  }
+  .breakdown .average,
+  .breakdown thead .bar-cell {
+    display: none;
+  }
+  .breakdown:not(.compare) .bar-cell {
+    grid-column: 1/-1;
+    width: auto;
+  }
+  .breakdown .bar-cell div,
+  .breakdown .bar-cell u {
+    height: 8px;
+  }
+  .breakdown .bar-cell div::before {
+    top: -3px;
+    bottom: -3px;
+  }
+  .breakdown.compare {
+    display: table;
+  }
+  .breakdown.compare thead {
+    display: table-header-group;
+  }
+  .breakdown.compare tbody {
+    display: table-row-group;
+  }
+}
+.columns .plot {
+  position: absolute;
+  inset: 0 0 28px;
+}

@@ -1,0 +1,251 @@
+.mocks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: clamp(44px, 5vw, 64px);
+}
+.mocks figure {
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--line);
+}
+.mocks figure:nth-child(3n + 1) {
+  border-left: 0;
+}
+.mocks figure:nth-child(n + 4) {
+  border-top: 1px solid var(--line);
+}
+.mocks figcaption {
+  padding: 8px 32px 34px;
+}
+.mocks figcaption p {
+  font-size: 15px;
+  margin-top: 6px;
+}
+.mock {
+  height: 330px;
+  padding: 44px 40px 0;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--mut);
+  user-select: none;
+}
+.mock > div {
+  position: relative;
+  height: 100%;
+  padding: 16px 18px;
+  border-radius: 8px 8px 0 0;
+  background: linear-gradient(#18191d, #0f1012);
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  -webkit-mask: linear-gradient(#000 44%, transparent 97%);
+  mask: linear-gradient(#000 44%, transparent 97%);
+}
+.mock b {
+  font-weight: 500;
+  color: var(--ink);
+}
+.mock .mock-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 15px;
+  margin-bottom: 14px;
+}
+.mock .pill {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.065);
+  color: var(--ink);
+  font-size: 14px;
+  white-space: nowrap;
+}
+.mock .pill span {
+  color: var(--mut);
+}
+.mock .mock-field {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  height: 46px;
+}
+.mock .mock-line {
+  display: flex;
+  justify-content: space-between;
+  height: 38px;
+  align-items: center;
+  white-space: nowrap;
+}
+.mock .mock-line i {
+  font-style: normal;
+}
+.mock .mock-line.highlight i,
+.mock .mock-line.highlight b,
+.mock .mock-line.active b {
+  background: linear-gradient(90deg, #6f9bff, var(--up) 45%, var(--sun) 75%, var(--dn));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.mock .total {
+  border-top: 1px solid var(--line);
+  margin-top: 4px;
+  height: 46px;
+}
+.mock .nested {
+  padding-left: calc(var(--d, 0) * 18px);
+}
+.mock .mock-line.active {
+  margin: 0 -10px;
+  padding: 0 10px;
+  border-radius: 6px;
+  background: var(--tint);
+}
+.mock .mock-orders {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+.mock .mock-orders span {
+  display: grid;
+  place-items: center;
+  height: 46px;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 550;
+  font-size: 15px;
+}
+.mock .mock-play {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 8px;
+  margin: 12px 0 10px;
+}
+.mock .mock-play span {
+  display: grid;
+  place-items: center;
+  height: 38px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.065);
+  color: var(--ink);
+  font-weight: 530;
+}
+.mock .mock-play span:first-child {
+  background: #f1f2f3;
+  color: #0b0b0d;
+}
+.mock > .two-markets {
+  display: grid;
+  grid-template-columns: repeat(2, 194px);
+  padding: 0;
+  height: 218px;
+  margin-top: 22px;
+  border-radius: 8px;
+  -webkit-mask: linear-gradient(90deg, #000 58%, transparent 104%);
+  mask: linear-gradient(90deg, #000 58%, transparent 104%);
+}
+.two-markets section {
+  padding: 14px 18px;
+}
+.two-markets section + section {
+  border-left: 1px solid var(--line);
+}
+.two-markets section > div {
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 8px;
+  background: #1c1d21;
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    0 10px 24px -10px #000;
+}
+.two-markets small {
+  display: block;
+  font-size: 13px;
+}
+.two-markets .progress {
+  position: relative;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.12);
+  margin: 30px 0 6px;
+}
+.two-markets .progress i {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--grad));
+  transform-origin: 0 0;
+}
+.mock > .mock-chart {
+  padding: 0;
+  margin: 0 -40px;
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent);
+}
+.mock-chart .toast {
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  max-width: none;
+  white-space: nowrap;
+  color: var(--ink);
+  font-size: 14px;
+}
+@media (min-width: 941px) and (max-width: 1200px) {
+  .mock {
+    padding-inline: 18px;
+  }
+  .mock > .mock-chart {
+    margin-inline: -18px;
+  }
+  .mocks figcaption {
+    padding-inline: 22px;
+  }
+}
+@media (max-width: 940px) {
+  .mocks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mocks figure:nth-child(n) {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .mocks figure:nth-child(-n + 2) {
+    border-top: 0;
+  }
+  .mocks figure:nth-child(even) {
+    border-left: 1px solid var(--line);
+  }
+}
+@media (max-width: 640px) {
+  .mocks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mocks figure:nth-child(n) {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .mocks figure:first-child {
+    border-top: 0;
+  }
+  .mock {
+    height: 290px;
+    padding: 30px 22px 0;
+  }
+  .mock > .mock-chart {
+    margin: 0 -22px;
+  }
+  .mocks figcaption {
+    padding: 8px 22px 26px;
+  }
+}

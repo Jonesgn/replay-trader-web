@@ -1,0 +1,49 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  padding-top: clamp(168px, 18vw, 280px);
+}
+.ribbon {
+  position: absolute;
+  z-index: -1;
+  top: -65px;
+  right: 0;
+  width: 62vw;
+  height: 1020px;
+  pointer-events: none;
+}
+.hero p {
+  font-size: clamp(17px, 1.5vw, 19px);
+  line-height: 1.55;
+  max-width: 36em;
+  margin: 22px 0 30px;
+}
+.cta {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.hero .caption {
+  font-size: 14px;
+  margin: 16px 0 0;
+  max-width: none;
+}
+@media (max-width: 940px) {
+  .ribbon {
+    width: 46vw;
+  }
+}
+@media (max-width: 640px) {
+  .hero {
+    padding-top: 148px;
+  }
+  .ribbon {
+    width: 72vw;
+    height: 420px;
+  }
+}
+.hero h1 span {
+  display: inline-block;
+}
