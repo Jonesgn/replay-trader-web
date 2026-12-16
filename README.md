@@ -4,6 +4,8 @@ Landing page for Replay Trader, a manual strategy tester that runs inside MetaTr
 show screenshots of the product. It shows small working versions of it: you can play the market, place
 orders, drag a stop, go back one candle and watch the account go back too.
 
+**Live:** https://replay-trader-web-eight.vercel.app
+
 Built with Next.js 16 (App Router), React 19 and TypeScript. No UI, chart or animation library: Next and
 React are the only runtime dependencies.
 
